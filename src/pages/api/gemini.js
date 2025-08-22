@@ -17,9 +17,11 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: "Prompt is required" });
   }
 
+  const genaiModel = ["gemini-2.5-pro", "gemini-1.5-flash"];
+
   try {
     const response = await axios.post(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro:generateContent?key=${apiKey}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/${genaiModel[1]}:generateContent?key=${apiKey}`,
       {
         contents: [
           {
@@ -37,6 +39,7 @@ export default async function handler(req, res) {
         },
       }
     );
+    console.log("Gemini API Response:", response);
 
     res.status(200).json({
       success: true,
